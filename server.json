@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "com.noidium/parano1d-mcp",
+  "description": "Official non-custodial OAuth 2.1 Parano1d MCP server by Noidium (part of Parano1d): 60+ tools for live Parano1d market data, NOID/USD price, OHLCV TA, token forensics, SafeTrade depth, ONE staking, NFTs, mempool, and human-approved wallet actions.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/noidium/parano1d-api-mcp",
+    "source": "github"
+  },
+  "version": "2.3.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.noidium.com/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.noidium.com/mcp/public"
+    }
+  ]
+}
