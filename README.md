@@ -15,6 +15,8 @@
 - **Public REST API (No API Key Required):** https://api.noidium.com/v1 ([OpenAPI 3.1](https://api.noidium.com/v1/openapi.json) · WebSocket `wss://api.noidium.com/v1/live`)
 - **Machine-Readable Discovery:** [`/.well-known/mcp/server-card.json`](https://mcp.noidium.com/.well-known/mcp/server-card.json) · [`/.well-known/mcp.json`](https://mcp.noidium.com/.well-known/mcp.json) · [`/.well-known/knowledge-graph.jsonld`](https://noidium.com/.well-known/knowledge-graph.jsonld) · [`llms.txt`](https://docs.noidium.com/llms.txt) · [`llms-full.txt`](https://docs.noidium.com/llms-full.txt)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-noidium-parano1d-api-mcp-e954d952/badge.svg)](https://www.tensorblock.co/mcp/servers/github-noidium-parano1d-api-mcp-e954d952)
+
 ---
 
 ## Security Architecture (Non-Custodial by Design)
