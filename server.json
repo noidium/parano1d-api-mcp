@@ -1,21 +1,34 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
-  "name": "com.noidium/parano1d-mcp",
-  "description": "Official non-custodial OAuth 2.1 Parano1d MCP server by Noidium (part of Parano1d): 60+ tools for live Parano1d market data, NOID/USD price, OHLCV TA, token forensics, SafeTrade depth, ONE staking, NFTs, mempool, and human-approved wallet actions.",
-  "status": "active",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.noidium/parano1d-api-mcp",
+  "title": "Noidium — Parano1d Blockchain & DeFi MCP",
+  "description": "Official Parano1d MCP: live NOID data, OHLCV TA, DEX, staking, NFTs & non-custodial OAuth wallet.",
+  "websiteUrl": "https://mcp.noidium.com/agents.md",
   "repository": {
     "url": "https://github.com/noidium/parano1d-api-mcp",
     "source": "github"
   },
-  "version": "2.3.0",
+  "version": "2.4.0",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/noidium/parano1d-api-mcp/main/assets/icon-400.png",
+      "mimeType": "image/png",
+      "sizes": ["400x400"]
+    },
+    {
+      "src": "https://noidium.com/brand/icon-128.png",
+      "mimeType": "image/png",
+      "sizes": ["128x128"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.noidium.com/mcp"
+      "url": "https://mcp.noidium.com/mcp/public"
     },
     {
       "type": "streamable-http",
-      "url": "https://mcp.noidium.com/mcp/public"
+      "url": "https://mcp.noidium.com/mcp"
     }
   ]
 }
