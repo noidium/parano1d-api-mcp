@@ -123,6 +123,85 @@ See runnable scripts in [`examples/`](./examples/):
 - [`examples/market-data.mjs`](./examples/market-data.mjs) — Node.js / TypeScript fetch example (zero dependencies)
 - [`examples/market-data.py`](./examples/market-data.py) — Python 3 standard-library example (zero dependencies)
 
+<!-- AUTO-SYNC:CATALOG:START -->
+## Live Public MCP Catalog (v2.4.0 · 45 Public Tools · 11 Resources · 9 Prompts)
+
+> Auto-synced from `https://mcp.noidium.com/mcp/public`. Additional OAuth 2.1 portfolio & supervised wallet-action tools are available on `https://mcp.noidium.com/mcp`.
+
+### Public Read-Only Tools (`/mcp/public`)
+| Tool | Description |
+|---|---|
+| `get_overview` | Get live Parano1d network overview: tip height, NOID/USD price, 24h volume, active tokens, and service health. |
+| `search_noidium` | Search Parano1d tokens, NFT collections, wallet addresses, or @handles. |
+| `list_tokens` | List Parano1d tokens sorted by volume, gainers/losers, liquidity, market cap, progress, holders, velocity, or launch time. Supports venue and graduating-soon filters. |
+| `get_token` | Get full metadata, live price, liquidity, risk signals, and trading intelligence for a Parano1d token. |
+| `get_token_ohlcv` | Fetch OHLCV price candles and volume history for a token. |
+| `get_token_trades` | Fetch recent trades for a Parano1d token. |
+| `get_swap_quote` | Compute a live non-binding swap quote for buying or selling a token with slippage and price impact. |
+| `get_noid_price` | Fetch NOID/USD spot price (~400 bytes by default; set include_history=true for 481-point history or include_book=true for SafeTrade order book). |
+| `list_nft_collections` | List Parano1d NFT collections and marketplace summary statistics. |
+| `get_nft_collection` | Get NFT collection details, floor price, listings, and recent sales activity. |
+| `get_block` | Fetch a Parano1d block by height or 64-hex hash, including consensus state header, difficulty/hashrate, confirmations, named miner pool entity, UTXO summary, and decoded transaction previews. |
+| `get_mempool` | Inspect live Parano1d mempool transactions (filterable by kind, asset_id, or sender address), optional pending NFT ops, and fee percentiles. |
+| `get_staking_summary` | Get Parano1d ONE Staking pool statistics, formatted total staked & daily reward pool, implied daily NOID per 1k ONE (7d/30d/90d + boost), payout freshness, and top stakers. |
+| `resolve_handle` | Resolve a Noidium @handle to its canonical Parano1d o1 address. |
+| `get_wire` | Fetch live First Word screener wire events (filterable by kind and asset_id) and top heating tokens. |
+| `get_transaction` | Look up any Parano1d transaction (confirmed or pending) by 64-hex txid with full decoded swaps, token events, NFT events, UTXO inputs & outputs, entity labels, confirmations, and fee rate. |
+| `get_smart_money` | Inspect top smart-money wallets and their active Parano1d token positions. |
+| `get_whales` | Fetch recent large whale trades across Parano1d markets. |
+| `get_top_traders` | Fetch top traders and holder distribution concentration for a specific Parano1d token. |
+| `research_risk_reward` | Quantitative on-chain research ranking Parano1d tokens by transparent Risk-Reward Ratio (reward score / risk score) using liquidity, turnover, buy/sell flow, momentum, holder breadth, risk flags, and OHLCV volatility/drawdown. Automatically filters confirmed fakes. Informational only. |
+| `investigate_wallet` | Inspect a public Parano1d wallet or @handle for dev/sniper/smart-money labels, 2-hop funder chain, sibling clusters, win rate, and realized/unrealized PnL. |
+| `get_wallet_flows` | Inspect 24h/7d/30d NOID inflows, outflows, largest transfers, top peers, and exchange depositor flows for a public wallet or @handle. |
+| `get_token_forensics` | Deep anti-rug inspection of a token: first-50 early buyers and retention, % of holders in profit, non-trade creator transfers/burns, and heating velocity. |
+| `get_richlist` | Return top NOID holders with verified entity labels (exchanges, pools, treasuries) and 7-day behavioral stances (accumulating, distributing, diamond, dormant). |
+| `get_pnl_leaderboard` | Return top Parano1d traders ranked by realized NOID PnL and win rate. |
+| `get_noid_ohlcv` | Fetch historical NOID/USD OHLCV candlesticks across SafeTrade and CoinGecko feeds. |
+| `get_nft_item` | Inspect a single NFT's traits, ownership provenance, active listing price, and pending mempool sale status. |
+| `search_nft_listings` | Browse active Parano1d NFT listings by collection and sort order (price, newest, ending soon). |
+| `get_curated_news` | Fetch curated Noidium World news stories with community Entangle scores (external untrusted headlines). |
+| `simulate_staking_yield` | Calculate projected daily NOID rewards, pool share after dilution, and unlock height for locking ONE for 7, 30, or 90 days (with optional First Crew #3-#40 +20% NFT boost). |
+| `get_chain_stats` | Fetch live Parano1d network telemetry: estimated hashrate, difficulty bits, 1h/24h block times, 24h tx count & TPS, fees & rewards, proof-class mix, state capacity / halving slots, live UTXOs, locked NOID, and mining pool distribution. |
+| `get_recent_transactions` | Fetch recent confirmed non-coinbase Parano1d transactions with decoded swap, token, and NFT previews and entity labels. Filterable by kind (all, payment, swap, token, nft) and paginated by block height. |
+| `get_market_pulse` | Single-call Parano1d market briefing: chain tip & 24h market-cap delta, NOID/USD & SafeTrade spread, trending/heating/graduating-soon tokens, smart-money flows, trending NFTs, ONE staking stats, mempool fees & relay floor, SafeTrade exchange pulse, and top curated news. |
+| `compare_tokens` | Compare 2 to 5 Parano1d tokens in one call: price, market cap, liquidity, 24h volume, holders, live buy price impact at a chosen trade size, 48h OHLCV volatility/drawdown, risk-reward ratio, and category winners. |
+| `track_transaction` | Track a single txid, a batch of up to 16 txids, or an MCP proposal_id across mempool propagation (seen_n/nodes_m, native_queue ETA) and confirmed blocks (confirmations, 18-block finality flag, and decoded receipt). |
+| `get_exchange_flows` | Inspect SafeTrade and Cexius exchange reserves, unswept deposit addresses, 24h/7d net flows, top 2-hop depositors, probabilistic deposit-to-sell-tape matches, live SafeTrade NOID/USDT book depth, and exchange whale wire alerts. |
+| `get_proof_status` | Inspect Noidium's daily on-chain transparency proofs / attestations (latest anchored NFT serial, daily Merkle root, per-log heads, pending days, and optional erasure records). |
+| `verify_attestation` | Fetch and cryptographically verify an RFC 6962 SHA-256 Merkle inclusion or consistency proof for Noidium's on-chain anchored transparency logs (chat, launchpad, modlog, names, badges, dm, points, standing). |
+| `get_token_holders` | Get top live holders for a Parano1d token with ownership %, wallet size tier, creator flag, early_rank, and anti-rug labels (sniper, bundled, insider, fresh, diamond). |
+| `get_most_viewed` | Get top 25 Parano1d tokens by unique visitor views and watchlist adds over 1h or 24h (retail attention leading indicator). |
+| `get_network_status` | Get live Parano1d chain execution status in 1 call: tip & node height, epoch boundary edge, relay-floor latch & paused ops, native queue depth, recent reorgs, archive completeness, and optional recent-blocks or UTXO state-map summaries. |
+| `get_nft_activity` | Get recent NFT events (mint, transfer, list, cancel, sale, burn) globally or for a specific collection, optionally with live median NFT fees and listing deposit. |
+| `get_technical_analysis` | Compute exact server-side technical analysis for NOID/USD or any Parano1d token across 1h, 4h, 1d, or ISO Monday-UTC 1w timeframes: moving averages, Wilder RSI, MACD, Bollinger Bands, ATR, Stochastic, OBV/VWAP volume metrics, Fibonacci retracements, swing S/R levels, optional multi-timeframe alignment, optional SafeTrade wall confluence, next candle close UTC, and chart drawing coordinates. |
+| `get_safetrade_depth` | Analyze SafeTrade NOID/USDT 250-level orderbook depth (±2%/±5%/±10% liquidity, imbalance %, clustered bid/ask walls, ±1%/±2%/±5% slippage bands), simulate exact market-order fill impact, and summarize 200-fill live tape CVD/VWAP (mainnet only). |
+| `check_handle` | Check if a Noidium @handle (3-20 lowercase a-z, 0-9, _) is valid, available, and eligible for the connected wallet (requires >= 1 NOID or standing T1; multiple wallets in the same funding cluster are allowed). |
+
+### MCP Resources (11)
+- `noidium://overview` (`application/json`) — Live chain tip, NOID/USD price, and market metrics.
+- `noidium://noid-price` (`application/json`) — Live NOID/USD price feed.
+- `noidium://mempool/fees` (`application/json`) — Current mempool fee percentiles and batch sizes.
+- `noidium://staking/summary` (`application/json`) — Pool-wide ONE Staking totals, implied yield per 1k ONE, and payout freshness.
+- `noidium://agents-guide` (`text/markdown`) — Machine-readable Markdown guide (/agents.md).
+- `noidium://richlist` (`application/json`) — Top NOID wallets, known exchange/treasury entities, and 7-day accumulation stances.
+- `noidium://news/latest` (`application/json`) — Latest curated Noidium World news digest.
+- `noidium://docs/openapi` (`application/json`) — Complete machine-readable OpenAPI schema of Noidium's public REST API.
+- `noidium://chain/stats` (`application/json`) — Live estimated hashrate, difficulty bits, 1h/24h block times, TPS, state capacity, locked NOID, and mining pool shares.
+- `noidium://txs/recent` (`application/json`) — Latest confirmed non-coinbase Parano1d transactions with decoded swap, token, and NFT previews.
+- `noidium://safetrade/depth` (`application/json`) — Live SafeTrade orderbook depth bands, clustered liquidity walls, slippage bands, and 200-fill tape analytics.
+
+### Guided MCP Prompts (9)
+- `analyze_token` — Analyze a Parano1d token's liquidity, technical structure, holder clusters, and recent trade flow.
+- `market_briefing` — Produce a concise live Parano1d market briefing.
+- `find_high_risk_reward_assets` — Research Parano1d tokens with the highest quantitative risk-reward ratio for a chosen risk profile.
+- `forensic_wallet_check` — Run an on-chain forensic due-diligence check on a wallet or token creator before trading.
+- `technical_analysis` — Run multi-timeframe technical analysis with S/R, Fibonacci, volume/OBV, and SafeTrade depth confluence.
+- `rug_safety_audit` — Run an evidence-backed Red/Yellow/Green anti-rug audit on a Parano1d token before trading.
+- `optimize_staking_yield` — Compare 7d, 30d, and 90d ONE staking lockups with First Crew NFT boost and unlock heights.
+- `smart_money_copytrade_scan` — Cross-reference smart-money inflows, PnL leaders, whale tape, and risk-reward rankings with live exit liquidity.
+- `nft_deal_hunter` — Scan NFT collections and listings for below-floor or rare deals, accounting for the +0.1 NOID market deposit.
+<!-- AUTO-SYNC:CATALOG:END -->
+
 ## License
 
 Apache-2.0 — see [LICENSE](./LICENSE).
