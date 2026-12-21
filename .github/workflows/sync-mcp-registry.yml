@@ -1,0 +1,66 @@
+name: Sync MCP Registry Version
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Weekly Monday 06:00 UTC check against live mcp.noidium.com server card
+    - cron: '0 6 * * 1'
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.41
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check live mcp.noidium.com server-card version
+        id: check
+        run: |
+          set -euo pipefail
+          LIVE_VER=$(curl -fsSL https://mcp.noidium.com/.well-known/mcp/server-card.json | jq -r '.serverInfo.version // empty')
+          CUR_VER=$(jq -r '.version // empty' server.json)
+          echo "live=${LIVE_VER}" >> "$GITHUB_OUTPUT"
+          echo "current=${CUR_VER}" >> "$GITHUB_OUTPUT"
+          echo "Live version: ${LIVE_VER:-unknown} | server.json: ${CUR_VER:-unknown}"
+          if [[ -n "$LIVE_VER" && "$LIVE_VER" != "$CUR_VER" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update server.json when live version advanced
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          jq --arg v "${{ steps.check.outputs.live }}" '.version = $v' server.json > server.json.tmp
+          mv server.json.tmp server.json
+          git diff server.json
+
+      - name: Download and run mcp-publisher
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "${archive}" "${base}/${archive}"
+          tar -xzf "${archive}" mcp-publisher
+          chmod +x mcp-publisher
+          ./mcp-publisher validate server.json
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish --skip-existing server.json
+
+      - name: Commit bumped server.json back to main
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "noidium-bot[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add server.json
+          git commit -m "chore(mcp): sync server.json version to ${{ steps.check.outputs.live }}"
+          git push origin main
