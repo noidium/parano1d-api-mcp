@@ -8,17 +8,21 @@
     "url": "https://github.com/noidium/parano1d-api-mcp",
     "source": "github"
   },
-  "version": "2.4.0",
+  "version": "2.5.0",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/noidium/parano1d-api-mcp/main/assets/icon-400.png",
       "mimeType": "image/png",
-      "sizes": ["400x400"]
+      "sizes": [
+        "400x400"
+      ]
     },
     {
       "src": "https://noidium.com/brand/icon-128.png",
       "mimeType": "image/png",
-      "sizes": ["128x128"]
+      "sizes": [
+        "128x128"
+      ]
     }
   ],
   "remotes": [
