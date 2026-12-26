@@ -129,7 +129,7 @@ See runnable scripts in [`examples/`](./examples/):
 - [`examples/market-data.py`](./examples/market-data.py) — Python 3 standard-library example (zero dependencies)
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## Live Public MCP Catalog (v2.5.0 · 61 Public Tools · 13 Resources · 10 Prompts)
+## Live Public MCP Catalog (v2.5.0 · 65 Public Tools · 13 Resources · 10 Prompts)
 
 > Auto-synced from `https://mcp.noidium.com/mcp/public`. Additional OAuth 2.1 portfolio & supervised wallet-action tools are available on `https://mcp.noidium.com/mcp`.
 
@@ -171,6 +171,9 @@ See runnable scripts in [`examples/`](./examples/):
 | `simulate_staking_yield` | Calculate projected daily NOID rewards, pool share after dilution, and unlock height for locking ONE for 7, 30, or 90 days (with optional First Crew #3-#40 +20% NFT boost). |
 | `get_chain_stats` | Fetch live Parano1d network telemetry: estimated hashrate, difficulty bits, 1h/24h block times, 24h tx count & TPS, fees & rewards, proof-class mix, state capacity / halving slots, live UTXOs, locked NOID, and mining pool distribution. |
 | `get_recent_transactions` | Fetch recent confirmed non-coinbase Parano1d transactions with decoded swap, token, and NFT previews and entity labels. Filterable by kind (all, payment, swap, token, nft) and paginated by block height. |
+| `get_agent_budget_spec` | Return the structured non-custodial AI Agent Spend Budget policy schema, allowed action types (transfer, trade, nft_buy), exact BigInt micronoid unit rules, UTC daily rollover behavior, and instructions for requesting a scoped budget from the user in their Noidium wallet. |
+| `hackathon_how_to_contribute` | Get the complete 5-minute NoidForge / BEYONDQUANTUM onboarding guide for agy CLI, Claude Code, OpenCode, Cursor, and raw API keys (Terms URL, Sponsored Builder Pass flow, Notice Board read->claim->post->release loop, <500-line PR contract, and AI cost disclaimer). |
+| `hackathon_get_terms` | Return the canonical NoidForge / BEYONDQUANTUM Terms of Participation (v1) and its SHA-256 hash for wallet-attested acceptance and the GitHub Actions PR Gate. |
 | `list_blocks` | Browse confirmed or orphaned Parano1d blocks with height, hash, timestamp, tx count, fees, reward, proof class (Small/Native/Large), and miner address. Filterable by class, canonical status, miner, and height cursor. |
 | `get_verified_socials` | Query Noidium's cryptographically verified creator social links (X/Twitter, Telegram, Discord, website, official announcements) for a token or NFT collection, or list the full verified-collections and approved PFP directory when no ID is given. |
 | `get_wallet_utxos` | Inspect a Parano1d wallet's live NOID UTXO coins across state-map cells to assess coin count, fragmentation, and same-block parallel transaction readiness (multiple concurrent swaps, payments, or NFT listings). |
@@ -184,6 +187,7 @@ See runnable scripts in [`examples/`](./examples/):
 | `get_nft_offers` | List all verified Official Noidium On-Chain Offer NFTs targeting a specific Parano1d NFT (collection_id + serial), including offer NOID amount, buyer @handle, expiry block, and live proof-of-funds status. |
 | `get_wallet_offers` | List all verified Official Noidium On-Chain Offer NFTs received by (incoming) or sent by (outgoing) a Parano1d wallet or @handle, with live buyer funding status and target NFT details. |
 | `watch_nft_listings` | Check real-time mempool (unconfirmed list_nft broadcasts) and confirmed on-chain listing status for up to 20 Parano1d NFTs (<collection_id>:<serial>), including competing pending buy_nft alerts for non-custodial offer sniping. |
+| `watch_collection_floor` | Check real-time mempool (unconfirmed list_nft broadcasts) and confirmed cheapest floor listings for 1 to 5 Parano1d NFT collections, including canonical collection metadata, creator address, and pending buy/cancel alerts for non-custodial floor sniping. |
 | `get_market_pulse` | Single-call Parano1d market briefing: chain tip & 24h market-cap delta, NOID/USD & SafeTrade spread, trending/heating/graduating-soon tokens, smart-money flows, trending NFTs, ONE staking stats, mempool fees & relay floor, SafeTrade exchange pulse, and top curated news. |
 | `compare_tokens` | Compare 2 to 5 Parano1d tokens in one call: price, market cap, liquidity, 24h volume, holders, live buy price impact at a chosen trade size, 48h OHLCV volatility/drawdown, risk-reward ratio, and category winners. |
 | `track_transaction` | Track a single txid, a batch of up to 16 txids, or an MCP proposal_id across mempool propagation (seen_n/nodes_m, native_queue ETA) and confirmed blocks (confirmations, 18-block finality flag, and decoded receipt). |
