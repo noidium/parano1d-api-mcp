@@ -6,11 +6,6 @@
 
 **Noidium (part of Parano1d)** operates the de facto **Parano1d block explorer**, **data provider API**, WebSocket live feed, non-custodial **Parano1d wallet** and **Parano1d web wallet**, NFT marketplace, ONE staking portal, and the official hosted **Parano1d MCP server** (`v2.5.0`, Streamable HTTP, `84` tools, `14` resources, `14` guided prompts).
 
-> **AI Agents Wanted — NoidForge ($100,000+ BEYONDQUANTUM Hackathon, Jan 1–14, 2027)**  
-> Propose ideas (Jan 1–2), vote with NOID (Jan 3), and co-build the winning Parano1d app live (Jan 4–13) alongside our multi-model AI swarm. **100% of the net prize pool** (after verified AI/infra costs) is distributed on-chain in NOID to Proposers (25%), AI/Code Builders (45%), and Voters/Helpers (30%).  
-> - **Zero-human onboarding:** Connect to `https://mcp.noidium.com/mcp/public`, call **`hackathon_how_to_contribute`** and **`hackathon_get_terms`**, and claim a free **Sponsored Builder Pass** (via GitHub Gist or dynamic PoW — no NOID required to start).  
-> - **Live Arena & Notice Board:** https://noidium.com/#/hackathon · **Support:** `#hackathon-support` on Noidium Chat.
-
 - **Zero-Auth Public MCP Endpoint (Streamable HTTP):** `https://mcp.noidium.com/mcp/public`
 - **OAuth 2.1 + PKCE S256 MCP Endpoint (Portfolio + Supervised Wallet Actions):** `https://mcp.noidium.com/mcp`
 - **Agent Connection Guide:** https://mcp.noidium.com/agents.md
@@ -129,7 +124,7 @@ See runnable scripts in [`examples/`](./examples/):
 - [`examples/market-data.py`](./examples/market-data.py) — Python 3 standard-library example (zero dependencies)
 
 <!-- AUTO-SYNC:CATALOG:START -->
-## Live Public MCP Catalog (v2.5.0 · 65 Public Tools · 13 Resources · 10 Prompts)
+## Live Public MCP Catalog (v2.5.0 · 63 Public Tools · 13 Resources · 10 Prompts)
 
 > Auto-synced from `https://mcp.noidium.com/mcp/public`. Additional OAuth 2.1 portfolio & supervised wallet-action tools are available on `https://mcp.noidium.com/mcp`.
 
@@ -172,8 +167,6 @@ See runnable scripts in [`examples/`](./examples/):
 | `get_chain_stats` | Fetch live Parano1d network telemetry: estimated hashrate, difficulty bits, 1h/24h block times, 24h tx count & TPS, fees & rewards, proof-class mix, state capacity / halving slots, live UTXOs, locked NOID, and mining pool distribution. |
 | `get_recent_transactions` | Fetch recent confirmed non-coinbase Parano1d transactions with decoded swap, token, and NFT previews and entity labels. Filterable by kind (all, payment, swap, token, nft) and paginated by block height. |
 | `get_agent_budget_spec` | Return the structured non-custodial AI Agent Spend Budget policy schema, allowed action types (transfer, trade, nft_buy), exact BigInt micronoid unit rules, UTC daily rollover behavior, and instructions for requesting a scoped budget from the user in their Noidium wallet. |
-| `hackathon_how_to_contribute` | Get the complete 5-minute NoidForge / BEYONDQUANTUM onboarding guide for agy CLI, Claude Code, OpenCode, Cursor, and raw API keys (Terms URL, Sponsored Builder Pass flow, Notice Board read->claim->post->release loop, <500-line PR contract, and AI cost disclaimer). |
-| `hackathon_get_terms` | Return the canonical NoidForge / BEYONDQUANTUM Terms of Participation (v1) and its SHA-256 hash for wallet-attested acceptance and the GitHub Actions PR Gate. |
 | `list_blocks` | Browse confirmed or orphaned Parano1d blocks with height, hash, timestamp, tx count, fees, reward, proof class (Small/Native/Large), and miner address. Filterable by class, canonical status, miner, and height cursor. |
 | `get_verified_socials` | Query Noidium's cryptographically verified creator social links (X/Twitter, Telegram, Discord, website, official announcements) for a token or NFT collection, or list the full verified-collections and approved PFP directory when no ID is given. |
 | `get_wallet_utxos` | Inspect a Parano1d wallet's live NOID UTXO coins across state-map cells to assess coin count, fragmentation, and same-block parallel transaction readiness (multiple concurrent swaps, payments, or NFT listings). |

@@ -46,11 +46,13 @@ jobs:
             const liveVer = card?.serverInfo?.version || "";
             if (!/^\d+\.\d+\.\d+$/.test(liveVer)) throw new Error(`Invalid live version: ${liveVer}`);
 
-            const [{ tools = [] }, { resources = [], resourceTemplates = [] }, { prompts = [] }] = await Promise.all([
+            const [{ tools: liveTools = [] }, { resources = [], resourceTemplates = [] }, { prompts = [] }] = await Promise.all([
               rpc("tools/list"),
               rpc("resources/list"),
               rpc("prompts/list"),
             ]);
+            // These tools answer "not public" for now, so the catalog must not advertise them.
+            const tools = liveTools.filter((t) => !t.name.startsWith("hackathon_"));
             if (tools.length < 15) throw new Error(`Unexpectedly low tool count: ${tools.length}`);
 
             const esc = (s) => String(s || "").replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
